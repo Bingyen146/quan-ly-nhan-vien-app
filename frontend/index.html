@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập - Quản lý nhân viên</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:#1f3a5f">
+  <div class="login-wrap">
+    <div class="card">
+      <h1>Quản lý nhân viên</h1>
+      <p class="sub">Đăng nhập để tiếp tục</p>
+      <div id="msg" class="msg"></div>
+      <form id="loginForm">
+        <div class="field">
+          <label for="tenDangNhap">Tên đăng nhập</label>
+          <input type="text" id="tenDangNhap" name="tenDangNhap" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="matKhau">Mật khẩu</label>
+          <input type="password" id="matKhau" name="matKhau" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+      </form>
+    </div>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ sơ nhân viên</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">HỆ THỐNG<br>QUẢN LÝ NHÂN VIÊN</div>
+    <nav>
+      <a href="nhan-vien.html" id="navNV">Hồ sơ nhân viên</a>
+      <a href="nghi-phep.html" id="navNP">Nghỉ phép</a>
+      <a class="disabled">Chấm công</a>
+      <a class="disabled">Tính lương</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar"><h1>Hồ sơ nhân viên</h1><div class="user" id="userBox"></div></header>
+    <main class="content">
+      <div id="msg" class="msg"></div>
+      <form id="nvForm">
+        <input type="hidden" id="maNV" name="maNV">
+        <section class="card">
+          <h2 id="formTitle">Thêm nhân viên mới</h2>
+          <div class="grid">
+            <div class="field"><label for="hoTen">Họ và tên *</label><input type="text" id="hoTen" name="hoTen" placeholder="Nhập họ và tên"></div>
+            <div class="field"><label for="ngaySinh">Ngày sinh</label><input type="date" id="ngaySinh" name="ngaySinh"></div>
+            <div class="field"><label>Giới tính</label>
+              <div class="radio-row">
+                <label><input type="radio" name="gioiTinh" value="Nam" checked> Nam</label>
+                <label><input type="radio" name="gioiTinh" value="Nu"> Nữ</label>
+              </div></div>
+            <div class="field"><label for="sdt">Số điện thoại</label><input type="text" id="sdt" name="sdt" placeholder="Nhập số điện thoại"></div>
+            <div class="field"><label for="email">Email</label><input type="text" id="email" name="email" placeholder="name@congty.vn"></div>
+            <div class="field"><label for="ngayVaoLam">Ngày vào làm</label><input type="date" id="ngayVaoLam" name="ngayVaoLam"></div>
+            <div class="field"><label for="maPB">Phòng ban</label><select id="maPB" name="maPB"><option value="">Chọn phòng ban</option></select></div>
+            <div class="field"><label for="maCV">Chức vụ</label><select id="maCV" name="maCV"><option value="">Chọn chức vụ</option></select></div>
+            <div class="field"><label for="luongCoBan">Lương cơ bản (VNĐ) *</label><input type="number" id="luongCoBan" name="luongCoBan" placeholder="0"></div>
+          </div>
+        </section>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="btnHuy">Hủy</button>
+          <button type="submit" class="btn btn-primary" id="btnLuu">Lưu hồ sơ</button>
+        </div>
+      </form>
+      <section class="card">
+        <h2>Danh sách nhân viên</h2>
+        <div class="toolbar"><input type="text" id="search" placeholder="Tìm theo họ tên hoặc email"></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Mã</th><th>Họ tên</th><th>Phòng ban</th><th>Chức vụ</th><th>Lương cơ bản</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/nhanvien.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đơn xin nghỉ phép</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">HỆ THỐNG<br>QUẢN LÝ NHÂN VIÊN</div>
+    <nav>
+      <a href="nhan-vien.html" id="navNV">Hồ sơ nhân viên</a>
+      <a href="nghi-phep.html" id="navNP">Nghỉ phép</a>
+      <a class="disabled">Chấm công</a>
+      <a class="disabled">Tính lương</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="topbar"><h1>Đơn xin nghỉ phép</h1><div class="user" id="userBox"></div></header>
+    <main class="content">
+      <div id="msg" class="msg"></div>
+      <form id="npForm">
+        <section class="card">
+          <h2>Thông tin đơn nghỉ phép</h2>
+          <div class="grid">
+            <div class="field"><label for="nguoiGui">Nhân viên</label><input type="text" id="nguoiGui" readonly></div>
+            <div class="field"><label>Trạng thái</label><div class="status-box"><span class="badge wait">Chờ duyệt</span></div></div>
+            <div class="field"><label for="tuNgay">Từ ngày *</label><input type="date" id="tuNgay" name="tuNgay"></div>
+            <div class="field"><label for="denNgay">Đến ngày *</label><input type="date" id="denNgay" name="denNgay"></div>
+            <div class="field full"><label for="lyDo">Lý do</label><textarea id="lyDo" name="lyDo" placeholder="Nhập lý do nghỉ phép"></textarea></div>
+          </div>
+        </section>
+        <div class="actions">
+          <button type="reset" class="btn btn-secondary">Hủy</button>
+          <button type="submit" class="btn btn-primary">Gửi đơn</button>
+        </div>
+      </form>
+      <section class="card">
+        <h2 id="listTitle">Đơn đã gửi</h2>
+        <div class="table-wrap"><table>
+          <thead><tr id="thead"></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/nghiphep.js"></script>
+</body>
+</html>
