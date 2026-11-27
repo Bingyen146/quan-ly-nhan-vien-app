@@ -1,0 +1,195 @@
+/* ============================================================
+   Quản lý nhân viên - giao diện lấy từ Figma Mockup
+   Font: Inter 14px | Nút/ô nhập bo góc 8px | Thẻ bo góc 12px
+   ============================================================ */
+:root {
+  --navy: #1f3a5f;        /* thanh bên */
+  --navy-active: #2a4d7c;
+  --blue: #1f5fbf;        /* tiêu đề nhóm */
+  --orange: #ff6b00;      /* nút chính (Contrast) */
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --border: #c9d1dc;
+  --text: #1c2430;
+  --label: #3b4656;
+  --muted: #8a94a3;
+  --radius-sm: 8px;
+  --radius-lg: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", "Roboto", Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- Thanh bên ---------- */
+.sidebar {
+  width: 230px;
+  flex: none;
+  background: var(--navy);
+  color: #cfd9e8;
+  padding: 24px 0;
+}
+.sidebar .logo {
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  padding: 0 24px 24px;
+}
+.sidebar a {
+  display: block;
+  padding: 12px 24px;
+  color: #cfd9e8;
+  text-decoration: none;
+  border-left: 4px solid transparent;
+}
+.sidebar a.active {                      /* Contrast: mục đang chọn nổi bật */
+  background: var(--navy-active);
+  color: #fff;
+  font-weight: 600;
+  border-left-color: var(--orange);
+}
+.sidebar a.disabled { opacity: .5; pointer-events: none; }
+
+/* ---------- Khung chính ---------- */
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.topbar {
+  height: 64px;
+  background: #fff;
+  border-bottom: 1px solid #e1e6ee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+}
+.topbar h1 { font-size: 20px; }
+.topbar .user { color: #5b6677; }
+.content { padding: 28px 32px; }
+
+/* ---------- Thẻ & nhóm (Proximity) ---------- */
+.card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  margin-bottom: 18px;               /* khoảng cách giữa các nhóm > khoảng cách giữa các ô */
+  box-shadow: 0 1px 3px rgba(20, 40, 80, .08);
+}
+.card h2 {
+  font-size: 15px;
+  color: var(--blue);
+  border-left: 4px solid var(--blue);
+  padding-left: 10px;
+  margin-bottom: 16px;
+}
+
+/* ---------- Lưới form (Alignment: mọi ô căn theo lưới 2 cột) ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 28px;                    /* khoảng cách giữa các ô trong cùng nhóm nhỏ */
+}
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--label);
+  margin-bottom: 6px;
+}
+.field.full { grid-column: 1 / -1; }
+
+input[type="text"], input[type="date"], input[type="number"], input[type="email"],
+select, textarea {
+  width: 100%;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);   /* Repetition: mọi ô nhập bo 8px */
+  padding: 0 12px;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+input[readonly] { background: #eef1f6; }
+textarea { height: 84px; padding: 10px 12px; resize: vertical; }
+.radio-row {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+}
+
+/* ---------- Nút (Contrast + Repetition) ---------- */
+.actions { display: flex; justify-content: flex-end; gap: 12px; margin-bottom: 18px; }
+.btn {
+  height: 42px;
+  padding: 0 26px;
+  border-radius: var(--radius-sm);   /* Repetition: mọi nút bo 8px, cùng font */
+  font: 600 14px "Inter", Arial, sans-serif;
+  cursor: pointer;
+}
+.btn-primary { background: var(--orange); color: #fff; border: none; }   /* Contrast */
+.btn-primary:hover { background: #e55f00; }
+.btn-secondary { background: #fff; color: var(--label); border: 1px solid var(--border); }
+
+/* ---------- Huy hiệu trạng thái & bảng ---------- */
+.badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+.badge.wait { background: #fff1d6; color: #a86400; }
+.badge.ok   { background: #d9f2e0; color: #1d7a3a; }
+.badge.no   { background: #fde0e0; color: #b3261e; }
+.status-box { height: 40px; display: flex; align-items: center; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 13px; color: #5b6677; padding: 10px 12px; border-bottom: 2px solid #e1e6ee; }
+td { padding: 10px 12px; border-bottom: 1px solid #eef1f6; white-space: nowrap; }
+
+/* ============================================================
+   RESPONSIVE (Media Query) - màn hình điện thoại
+   ============================================================ */
+@media (max-width: 768px) {
+  body { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    padding: 12px 0 0;
+  }
+  .sidebar .logo { padding: 0 16px 8px; }
+  .sidebar nav { display: flex; overflow-x: auto; }
+  .sidebar a { padding: 10px 16px; border-left: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .sidebar a.active { border-bottom-color: var(--orange); }
+  .topbar { height: auto; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 16px; }
+  .content { padding: 16px; }
+  .card { padding: 18px 16px; }
+  .grid { grid-template-columns: 1fr; }      /* form chuyển thành 1 cột */
+  .actions { flex-direction: column-reverse; }
+  .actions .btn { width: 100%; }
+}
+
+/* ---------- Bo sung cho ban co backend ---------- */
+.login-wrap { margin: auto; width: 100%; max-width: 400px; padding: 16px; }
+.login-wrap .card { padding: 32px 28px; }
+.login-wrap h1 { font-size: 20px; margin-bottom: 4px; }
+.login-wrap p.sub { color: #5b6677; margin-bottom: 20px; }
+.login-wrap .field { margin-bottom: 16px; }
+.login-wrap .btn { width: 100%; }
+.msg { margin-bottom: 14px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 13px; display: none; }
+.msg.err { display: block; background: #fde0e0; color: #b3261e; }
+.msg.ok { display: block; background: #d9f2e0; color: #1d7a3a; }
+.toolbar { display: flex; gap: 12px; margin-bottom: 14px; }
+.toolbar input { max-width: 320px; }
+.link-btn { background: none; border: none; color: var(--blue); cursor: pointer; font: 600 13px "Inter", Arial, sans-serif; padding: 0 6px; }
+.link-btn.danger { color: #b3261e; }
+.logout { background: none; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 12px; cursor: pointer; font: inherit; color: var(--label); margin-left: 12px; }
+@media (max-width: 768px) { .toolbar { flex-direction: column; } .toolbar input { max-width: none; } }
